@@ -1,5 +1,7 @@
 # 기획 검토 경로 — 흐름도 2·7 디스커션
 
+> 2026-11-30 변경: 백로그의 `tier:low` 항목은 기획 PR 이 열리는 즉시 `auto` 과제로 등록되어 승인을 기다리지 않음. 아래 승인 경로는 `tier:mid`·`tier:critical` 항목에만 적용됨. 승인 대기가 12시간을 넘으면 🔴 문제 보고.
+
 > 한 줄 요지: CC-기획이 올린 기획 PR(`planning/` 문서)을 **한눈에 결정할 수 있는 카드**로 건우님에게 전하고(Grr = GB-A총괄, Wayfinder 방), 건우님의 승인·수정·보류 답을 **라벨 하나**로 PR 에 반영해 CC-기획과 자율 루프로 되돌리는 경로임. 큰 틀(승인·수정·보류)만 건우님이 정하고 이후는 자동으로 이어짐.
 
 ## 1. 경로
@@ -7,15 +9,17 @@
 ```mermaid
 flowchart TD
   P["CC-기획<br/>기획 PR 열림 (Draft, tier:low, plan-review)"]:::plan
+  E["Run-Planner.ps1<br/>tier:low 항목 즉시 auto 과제 등록"]:::loop
   W["Grr (GB-A총괄)<br/>PR 열림 감지 → 결정 카드 작성"]:::gb
   R["Wayfinder 방<br/>표 하나 + 결정 한 줄"]:::human
   D{"건우님 판단<br/>승인 · 수정 · 보류"}:::human
   A["Apply-PlanDecision.ps1<br/>결정 라벨 하나만 유지"]:::loop
   M["승인: 검사 통과 후 PR 반영"]:::loop
-  S["Run-Planner.ps1 -Mode Sync<br/>백로그 → auto 과제 등록"]:::plan
+  S["Run-Planner.ps1 -Mode Sync<br/>남은 백로그(tier:mid·critical) → 과제 등록"]:::plan
   V["수정: CC-기획이<br/>같은 PR 갱신"]:::plan
   H["보류: 등록·보충 중지"]:::wait
   L["자율 루프<br/>과제 착수"]:::loop
+  P --> E --> L
   P --> W --> R --> D
   D -->|승인| A --> M --> S --> L
   D -->|수정 + 의견| A --> V --> W
@@ -32,7 +36,7 @@ flowchart TD
 | 라벨 | 뜻 | 붙이는 쪽 | 비고 |
 |---|---|---|---|
 | `plan-review` | 건우님 검토 대기 기획 PR | CC-기획(PR 생성 시) | 결정 후에도 **유지**함. 동기화 도구가 이 라벨로 PR 을 찾음 |
-| `plan-approved` | 승인 | 결정 반영 스크립트 또는 건우님이 GitHub 에서 직접 | 승인 시 백로그가 `auto` 과제로 등록됨 |
+| `plan-approved` | 승인 | 결정 반영 스크립트 또는 건우님이 GitHub 에서 직접 | 승인 시 남은 백로그(`tier:mid`·`tier:critical`)가 과제로 등록됨. `tier:low` 는 승인 전에 이미 등록됨 |
 | `plan-revise` | 수정 요청(의견 댓글 필수) | 결정 반영 스크립트 또는 건우님 | CC-기획이 같은 PR 을 갱신하고 라벨을 뗌 |
 | `plan-hold` | 보류 | 결정 반영 스크립트 또는 건우님 | 과제 등록·백로그 보충 중지 |
 | `tier:low` | 기획 PR 의 반영 등급 | CC-기획 | 승인 즉시 반영 가능한 유일한 등급 |
@@ -75,9 +79,9 @@ flowchart TD
 
 | 건우님 답 | Grr 가 PC 1 에서 실행 | 결과 |
 |---|---|---|
-| 승인 | `Apply-PlanDecision.ps1 -Pr <번호> -Decision approve -RunSync` | `plan-approved` 부착 → 검사 통과 시 반영 → 백로그가 `auto` 과제로 등록 |
+| 승인 | `Apply-PlanDecision.ps1 -Pr <번호> -Decision approve -RunSync` | `plan-approved` 부착 → 검사 통과 시 반영 → 남은 백로그가 과제로 등록 |
 | 수정 + 의견 | `... -Decision revise -Comment "<의견>"` | 의견 댓글 + `plan-revise` → CC-기획이 같은 PR 갱신 → Grr 가 다시 카드 작성 |
-| 보류 | `... -Decision hold` | `plan-hold` → 등록·보충 중지 |
+| 보류 | `... -Decision hold` | `plan-hold` → 남은 등록·보충 중지 (착수한 `tier:low` 과제는 계속, 멈추려면 해당 이슈를 닫음) |
 | 되돌림 | `... -Decision review` | 결정 라벨 제거, 검토 대기로 복귀 |
 | 현황 | `... -Decision list` | 열린 기획 PR, 결정 상태, 카드 형식 검사 결과 |
 
@@ -109,5 +113,6 @@ flowchart TD
 
 - 실제 반영(`gh pr merge`) 호출은 임시 PR 을 저장소에 남기지 않으려고 시늉 모드로만 확인함
 - `Run-Planner.ps1 -Mode Sync` 자체는 `plan-approved` PR 을 반영할 때 등급·경로를 다시 확인하지 않음. 이 경로는 스크립트의 가드가 있는 쪽을 쓰는 것이 안전함
-- 예약 작업이 없어 라벨만 직접 붙인 경우의 동기화는 사람이 실행하거나 Grr 가 실행해야 함
+- 라벨만 직접 붙인 경우의 동기화는 예약 작업 `Grr-ProjectA-Planner`(30분 간격, `-Mode Auto`)가 다음 실행에서 처리함. 바로 반영하려면 `Run-Planner.ps1 -Mode Sync` 를 실행함
+- 승인 전 등록한 `tier:low` 과제는 수정(`plan-revise`)으로 백로그가 바뀌어도 자동으로 고치지 않음. 이미 등록한 항목 번호는 다시 등록하지 않음
 - 결정 카드 검사는 형식만 확인함. 문장 내용의 질은 CC-기획과 Grr 가 책임짐

@@ -310,8 +310,8 @@ MCP 도구의 규칙은 **도구 단위로만** 걸 수 있고, 도구에 넘기
 
 이슈 하나가 병합까지 가는 순서는 다음과 같습니다.
 
-1. 건우님이 기획 PR 에서 백로그 항목을 승인합니다 ([`planning/README.md`](planning/README.md) 4절).
-2. 승인된 항목이 `auto` 라벨과 등급 라벨(`tier:low`·`tier:mid`·`tier:critical`)이 붙은 이슈로 등록됩니다. `tier:critical` 항목은 `auto` 라벨 없이 이슈만 등록됩니다.
+1. CC-기획이 기획 PR 을 엽니다. `tier:low` 항목은 이때 바로 다음 단계로 갑니다. `tier:mid`·`tier:critical` 항목은 건우님이 기획 PR 에서 승인합니다 ([`planning/README.md`](planning/README.md) 4절).
+2. 항목이 `auto` 라벨과 등급 라벨(`tier:low`·`tier:mid`·`tier:critical`)이 붙은 이슈로 등록됩니다. `tier:critical` 항목은 `auto` 라벨 없이 이슈만 등록됩니다.
 3. 자율 루프가 이슈 하나당 세션 하나를 열어 브랜치 하나를 만들고 Draft PR 을 엽니다.
 4. 세션이 변경을 커밋하고 푸시한 뒤, 변경 내용으로 등급을 다시 판정합니다.
 5. 등급에 따라 병합이 갈립니다. 하(문서·설정·테스트)는 검사가 통과하면 바로 병합하고, 중(일반 기능·버그 수정)은 CC-리드가 diff 를 검토해 병합하며, 상은 Draft PR 로만 두고 건우님이 결정합니다.
