@@ -126,12 +126,12 @@
 - **추가**: `.claude/skills/<새스킬>/SKILL.md` 를 만들고 커밋.
 - **삭제**: 해당 폴더를 지우고 커밋.
 
-### 하위 프로젝트는 어떻게 최신이 되나 (수동 포인트 0)
-이 템플릿에는 `.github/workflows/sync-skills.yml`(자가 동기화 봇)이 들어있습니다.
-**"Use this template"로 만든 모든 repo가 이 봇을 함께 물려받아**, 매주 이 창고의
-`.claude/skills/` · `.claude/rules/` · `.claude/agents/` · `.claude/commands/` · `.claude/workflows/` 와
-[공용 도구 허용 목록](#-공용-도구-허용-목록-관리자용)을 자기 repo로 다시 받아옵니다.
-즉 창고만 고치면 하위 프로젝트들이 알아서 따라옵니다. (즉시 반영이 필요하면 그 repo의 Actions에서 워크플로를 수동 실행)
+### 하위 프로젝트는 어떻게 최신이 되나 (수동 실행 전용)
+이 템플릿에는 `.github/workflows/sync-skills.yml`(동기화 봇)이 들어있습니다.
+**"Use this template"로 만든 모든 repo가 이 봇을 함께 물려받지만, 지금은 자동으로 돌지 않고 수동 실행 전용입니다**(`on: workflow_dispatch` 만 있고 주기 실행은 꺼져 있습니다).
+자동 실행을 끈 이유는 `sync-skills.yml` 주석대로, 공개 저장소라 회사 내용이 담긴 원본 템플릿을 그대로 가져오면 안 되기 때문입니다.
+최신으로 맞추려면 그 repo의 Actions 탭에서 워크플로를 직접 실행해 `.claude/skills/` · `.claude/rules/` · `.claude/agents/` · `.claude/commands/` · `.claude/workflows/` 와
+[공용 도구 허용 목록](#-공용-도구-허용-목록-관리자용)을 받아오고, 열린 PR 의 내용을 점검한 뒤 병합합니다.
 
 > ⚠️ **동기화 봇은 `.claude/` 만 내려보냅니다.** `.github/workflows/` 와 각 repo의 `CLAUDE.md` 는
 > 동기화 대상이 아니라 저장소별로 관리합니다 — GitHub 이 봇의 토큰으로는 워크플로 파일을 고치는
@@ -276,7 +276,7 @@ MCP 도구의 규칙은 **도구 단위로만** 걸 수 있고, 도구에 넘기
 ## 🧩 기존 repo에 스킬 넣기
 
 템플릿에서 시작하지 않은 기존 repo라면, 이 repo의 `.claude/skills/`·`.claude/rules/`·`.claude/agents/` 폴더와
-`.github/workflows/sync-skills.yml` 을 복사해 커밋하면 동일하게 동작합니다.
+`.github/workflows/sync-skills.yml` 을 복사해 커밋하면 동일하게 동작합니다(수동 실행 전용이므로 필요할 때 Actions 에서 직접 돌립니다).
 (Claude Code 세션이면 "claude-tools의 .claude/skills·rules·agents를 이 repo에 복사해줘" 라고 시키면 됩니다.)
 
 ---
