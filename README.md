@@ -311,6 +311,8 @@ MCP 도구의 규칙은 **도구 단위로만** 걸 수 있고, 도구에 넘기
 - [`roadmap.md`](planning/roadmap.md) — 로드맵: 단계·순서·완료 기준
 - [`plan.md`](planning/plan.md) — 계획: 이번 회차에 착수할 작업 묶음
 - [`backlog.md`](planning/backlog.md) — 백로그: PR 하나 크기의 작업 항목이며 이슈 등록의 원천
+- [`service-grade.md`](planning/service-grade.md) — 서비스 등급: 이 저장소의 서비스 등급(S·A·B) 확정 기록이며 자동 루프가 유효 등급 하한으로 읽음
+- [`templates/`](planning/templates/) — 양식: 각 문서의 빈 양식을 모아 둔 고정 폴더
 
 ---
 
