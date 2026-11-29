@@ -155,6 +155,7 @@ PR이 열리거나 갱신될 때 자동으로 도는 검사들입니다. 사람�
 | `asset-graph.yml` | **자산 그래프 정합** — "함께 움직여야 하는" 자산 묶음(예: db-write 규칙 + 훅 + 설정)이 반쪽만 있는지, 문서가 가리키는 파일이 없는 죽은 참조인지, 규칙이 README 표에 빠졌는지를 `.claude/workflows/asset-graph.json`(정본 그래프) 기준으로 검사한다. 검사기는 `.claude/workflows/asset-graph-check.mjs`이고 동기화 봇이 하위 저장소로도 내려보낸다 | 1단계(경고) |
 | `environment-standard-check.yml` | **웹앱 환경 표준** — 환경 규칙·로컬 PostgreSQL Compose·환경변수 계약·DB 변경 요청서가 함께 있는지와 문법을 검사한다. AI/API 호출 없음 | 차단 |
 | `branch-pr-policy.yml` | **브랜치·PR 정리** — 머지되면 head 브랜치를 지우고, 매주 main 에 머지된 채 남은 브랜치를 지우며 14일 이상 방치된 열린 PR 을 잡 요약에 나열한다. (PR 이 열릴 때의 이름·제목 형식 검사는 2026-10-02 에 `pr-gate-check.yml` 로 옮겼다.) API 키 불필요 | 정리: 자동 |
+| `integration-board.yml` | **통합 현황판 게시** — 열린 PR 의 충돌·정체 일수·실패한 검사 같은 사실을 GitHub 에서 모아 현황판을 GitHub Pages 에 게시한다. main 에 푸시될 때, 다른 검사 워크플로가 끝날 때, 30분마다, 수동 실행(`workflow_dispatch`) 때 돈다. PR 사건에는 일부러 매달지 않았다(검토 전 코드로 게시 권한 작업을 돌리지 않기 위해) | 게시: 자동 |
 
 ### 게이트가 두 경로로 나뉘어 있는 이유
 
