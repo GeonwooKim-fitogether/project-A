@@ -288,7 +288,6 @@ MCP 도구의 규칙은 **도구 단위로만** 걸 수 있고, 도구에 넘기
 - [완료 기준 교정 계획](docs/system-layer/completion-standard-plan.md) — 팀 전체의 완료 기준을 "코드가 있고 테스트가 통과한다"에서 "사용자가 화면에서 직접 볼 수 있다(노출 증명)"로 바꾸는 검토 결과와 8단계 개발 계획.
 - [머지 게이트 설계](docs/system-layer/merge-gate-design.md) — 파트 브랜치가 main에 머지되기 직전에 되돌림(rollback)을 막는 장치의 설계.
 - [세션 = 브랜치 = PR 기획서](docs/system-layer/session-branch-pr-plan.md) — 요청 하나를 세션 하나, 브랜치 하나, PR 하나로 묶는 브랜치·PR 정책이 왜 필요한지와 설계 근거를 정리한 기획서.
-- [GitHub Project 다중 저장소 동기화](docs/github-project-sync.md) — 여러 저장소의 이슈와 PR 을 하나의 GitHub Project 보드로 모아 동기화하는 방법.
 - [웹앱 환경·데이터베이스 운영 표준](docs/webapp-environment-standard.md) — 웹앱의 로컬·개발·운영 환경을 나누고 데이터베이스 변경을 안전하게 적용하는 운영 표준.
 - [교훈 기록](docs/lessons.md) — 작업 중 발견한 체계의 어색함이나 사고를 3줄로 쌓아 두는 기록. 수확 워크플로가 읽어 간다.
 
