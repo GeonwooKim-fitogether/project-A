@@ -48,6 +48,7 @@
 | `.claude/hooks/` | 도구 호출 직전에 규칙을 실제로 강제하는 훅과 그 시험 | [공용 규칙](#-공용-규칙) |
 | `docs/` | 시스템층 설계 문서(`docs/system-layer/`), 검증 설계, 교훈 기록 등 | [시스템층 설계 문서](#-시스템층-설계-문서) |
 | `planning/` | 기획 1~8단계 산출물(목적·목표·로드맵·계획·백로그) | [`planning/README.md`](planning/README.md) |
+| `standards/` | 보고·디자인·기획·품질 기준서 네 개와 목록 문서(모든 봇과 작업 담당의 공통 잣대, 현재 초안) | [`standards/README.md`](standards/README.md) |
 | `scripts/` | 저장소 점검용 스크립트(예: README 스킬 표 드리프트 검사) | [스킬 목록](#-스킬-목록) |
 | `templates/` | 새 저장소가 복사해 쓰는 견본(워크플로 호출부, 보고 양식, 웹앱 환경 표준) | [PR 자동 검사](#-pr-자동-검사-github-actions) |
 | `.github/workflows/` | GitHub Actions 워크플로(PR 검사, 동기화 봇, 브랜치 정리) | [PR 자동 검사](#-pr-자동-검사-github-actions) |
