@@ -238,17 +238,28 @@ Claude가 어떤 도구를 쓸 때 **"이 도구를 써도 될까요?" 창을 �
 
 | 규칙 | 종류 | 무엇이 해당되나 |
 |---|---|---|
-| `mcp__Supabase__execute_sql` | `allow` | Supabase 데이터베이스에 SQL 을 실행하는 도구. 조회 한 번마다 창이 떠서 작업이 사람의 클릭을 계속 기다리며 멈춰 있었습니다. |
+| `mcp__Supabase__execute_sql` | `allow` | Supabase 커넥터에서 SQL 을 실행하는 도구. 조회 한 번마다 창이 떠서 작업이 사람의 클릭을 계속 기다리며 멈춰 있었습니다. 묻지 않고 실행되지만, 쓰기 SQL 은 아래 `sql-write-guard.py` 훅이 따로 막습니다. |
 | `mcp__github` | `allow` | GitHub MCP 서버의 도구 전체(PR·이슈·커밋·CI 조회, PR 열기, 리뷰 코멘트 등). 서버 이름만 적으면 그 서버의 도구가 모두 해당됩니다. |
-| `mcp__github__merge_pull_request`<br>`mcp__github__enable_pr_auto_merge`<br>`mcp__github__push_files`<br>`mcp__github__create_or_update_file`<br>`mcp__github__delete_file` | `ask` | **PR 머지, 파일 푸시, 파일 삭제.** 위에서 서버 전체를 열었지만 이 다섯은 되돌리기 어렵거나 main 을 바꾸는 동작이라 되돌려 잠갔습니다. `ask` 가 `allow` 보다 우선하므로 매번 사람에게 묻습니다. |
+| `mcp__supabase-readonly` | `allow` | 읽기 전용 Supabase MCP 서버(`--read-only`)의 도구 전체. 조회만 할 수 있어 창 없이 엽니다. |
+| `Bash(git add *)` · `PowerShell(git add *)`<br>`Bash(git commit *)` · `PowerShell(git commit *)`<br>`Bash(git checkout *)` · `PowerShell(git checkout *)`<br>`Bash(git switch *)` · `PowerShell(git switch *)`<br>`Bash(git branch *)` · `PowerShell(git branch *)`<br>`Bash(git branch)` · `PowerShell(git branch)`<br>`Bash(git pull *)` · `PowerShell(git pull *)`<br>`Bash(git pull)` · `PowerShell(git pull)`<br>`Bash(git fetch *)` · `PowerShell(git fetch *)`<br>`Bash(git fetch)` · `PowerShell(git fetch)`<br>`Bash(git status *)` · `PowerShell(git status *)`<br>`Bash(git status)` · `PowerShell(git status)`<br>`Bash(git diff *)` · `PowerShell(git diff *)`<br>`Bash(git diff)` · `PowerShell(git diff)`<br>`Bash(git log *)` · `PowerShell(git log *)`<br>`Bash(git revert *)` · `PowerShell(git revert *)`<br>`Bash(git push *)` · `PowerShell(git push *)` | `allow` | **작업 브랜치에서의 git 일상 명령.** 셸이 `Bash` 든 `PowerShell` 이든 같은 명령이 열리도록 두 형태를 함께 넣었습니다. `git push *` 는 열려 있지만 main 푸시·강제 푸시·삭제 푸시는 아래 `ask` 가 되돌려 잠급니다. |
+| `Bash(gh issue *)` · `PowerShell(gh issue *)`<br>`Bash(gh pr create *)` · `PowerShell(gh pr create *)`<br>`Bash(gh pr view *)` · `PowerShell(gh pr view *)`<br>`Bash(gh pr list *)` · `PowerShell(gh pr list *)`<br>`Bash(gh pr merge *)` · `PowerShell(gh pr merge *)`<br>`Bash(gh pr checks *)` · `PowerShell(gh pr checks *)`<br>`Bash(gh pr ready *)` · `PowerShell(gh pr ready *)`<br>`Bash(gh pr edit *)` · `PowerShell(gh pr edit *)`<br>`Bash(gh pr diff *)` · `PowerShell(gh pr diff *)`<br>`Bash(gh run *)` · `PowerShell(gh run *)` | `allow` | **GitHub CLI 의 이슈·PR·Actions 실행 명령.** 자율 루프가 이슈를 읽고 PR 을 열고 검사를 기다려 병합하는 데 씁니다. `gh pr merge` 의 `--admin`(보호 규칙 무시), 이슈·실행 삭제는 아래 `ask` 가 되돌려 잠급니다. |
+| `PowerShell(Get-Content *)`<br>`PowerShell(Start-Sleep *)` | `allow` | PowerShell 에서 파일 읽기와 대기. 검사가 끝나기를 기다릴 때 씁니다. |
+| `Edit(./**)` | `allow` | 저장소 안 파일 고치기. 단 `.claude/` 아래는 아래 `ask` 가 되돌려 잠급니다. |
+| `mcp__github__create_or_update_file`<br>`mcp__github__delete_file`<br>`mcp__github__enable_pr_auto_merge`<br>`mcp__github__merge_pull_request`<br>`mcp__github__push_files` | `ask` | **MCP 로 하는 파일 푸시·파일 삭제·자동 병합 켜기·PR 머지.** 위에서 서버 전체를 열었지만 이 다섯은 되돌리기 어렵거나 main 을 바꾸는 동작이라 되돌려 잠갔습니다. `ask` 가 `allow` 보다 우선하므로 매번 사람에게 묻습니다. |
+| `Bash(git push * main)` · `PowerShell(git push * main)`<br>`Bash(git push * main *)` · `PowerShell(git push * main *)`<br>`Bash(git push * *:main)` · `PowerShell(git push * *:main)`<br>`Bash(git push * refs/heads/main*)` · `PowerShell(git push * refs/heads/main*)` | `ask` | **main 으로 바로 푸시.** main 은 PR 로만 바꿉니다. |
+| `Bash(git push --force*)` · `PowerShell(git push --force*)`<br>`Bash(git push -f*)` · `PowerShell(git push -f*)`<br>`Bash(git push * --force*)` · `PowerShell(git push * --force*)`<br>`Bash(git push * -f)` · `PowerShell(git push * -f)`<br>`Bash(git push * -f *)` · `PowerShell(git push * -f *)`<br>`Bash(git push * +*)` · `PowerShell(git push * +*)` | `ask` | **강제 푸시.** 남의 커밋을 덮어쓸 수 있어 매번 묻습니다. |
+| `Bash(git push * --delete*)` · `PowerShell(git push * --delete*)`<br>`Bash(git push origin :*)` · `PowerShell(git push origin :*)`<br>`Bash(git branch -D *)` · `PowerShell(git branch -D *)`<br>`Bash(git branch -d *)` · `PowerShell(git branch -d *)`<br>`Bash(git branch --delete*)` · `PowerShell(git branch --delete*)` | `ask` | **원격·로컬 브랜치 삭제.** |
+| `Bash(gh pr merge * --admin*)` · `PowerShell(gh pr merge * --admin*)`<br>`Bash(gh issue delete*)` · `PowerShell(gh issue delete*)`<br>`Bash(gh run delete*)` · `PowerShell(gh run delete*)` | `ask` | **보호 규칙을 무시한 병합, 이슈·Actions 실행 기록 삭제.** |
+| `Bash(gh repo *)` · `PowerShell(gh repo *)`<br>`Bash(gh api *)` · `PowerShell(gh api *)`<br>`Bash(gh secret *)` · `PowerShell(gh secret *)` | `ask` | **저장소 설정·공개 범위, 임의 API 호출, 시크릿.** 범위가 넓거나 밖에 보이는 변경이라 매번 묻습니다. |
+| `Edit(/.claude/**)` | `ask` | **`.claude/` 아래 설정·훅·규칙 고치기.** 권한과 훅을 바꾸는 일이라 매번 묻습니다. |
 
-`apply_migration`(데이터베이스 구조 변경)은 애초에 `allow` 에 넣지 않았으므로 기본 동작대로 사람에게 묻습니다.
+`.claude/settings.json` 의 실제 목록과 이 표는 한 줄씩 같습니다. `deny` 칸은 비어 있습니다. `apply_migration`(데이터베이스 구조 변경)은 애초에 `allow` 에 넣지 않았으므로 기본 동작대로 사람에게 묻고, 그에 더해 아래 훅이 쓰기를 따로 막습니다.
 
 ### 남아 있는 한계 하나
 
-MCP 도구의 규칙은 **도구 단위로만** 걸 수 있고, 도구에 넘기는 값으로는 가를 수 없습니다. 그래서 `execute_sql` 하나 안에서 `select`(조회)와 `delete`·`drop`(삭제)을 구분하지 못합니다. **지금 구성에서 데이터를 지우는 SQL 은 묻지 않고 실행됩니다.**
+MCP 도구의 규칙은 **도구 단위로만** 걸 수 있고, 도구에 넘기는 값으로는 가를 수 없습니다. 그래서 `execute_sql` 하나 안에서 `select`(조회)와 `delete`·`drop`(삭제)을 허용 목록만으로는 구분하지 못합니다.
 
-이것까지 막으려면 설정만으로는 안 되고, 쿼리문을 읽어 조회인지 판단하는 `PreToolUse` 훅을 붙여야 합니다. 지금은 그 방식을 쓰지 않고 있습니다.
+이 틈은 `.claude/hooks/sql-write-guard.py` 훅이 메웁니다. 이 훅은 `.claude/settings.json` 의 `PreToolUse` 에 등록돼 있어, 쓰기 SQL 은 사람이 승인하기 전까지 막힙니다. 동작과 승인 절차는 [데이터베이스 쓰기 규칙](.claude/rules/db-write-permission.md)을 봅니다.
 
 ### 추가 / 수정
 
@@ -258,18 +269,122 @@ MCP 도구의 규칙은 **도구 단위로만** 걸 수 있고, 도구에 넘기
 
 ### 기존 repo에 지금 바로 적용하기
 
-동기화 봇 자체(`.github/workflows/sync-skills.yml`)는 동기화 대상이 아니라 저장소별로 관리합니다. 그래서 **이미 만들어진 repo 는 그 파일을 이 창고의 최신판으로 갱신한 뒤 Actions 에서 수동으로 실행해야** 허용 목록이 내려옵니다. 그 전에 당장 창을 없애려면 해당 repo 의 `.claude/settings.json` 에 아래 세 줄을 직접 넣고 커밋하면 됩니다.
+동기화 봇 자체(`.github/workflows/sync-skills.yml`)는 동기화 대상이 아니라 저장소별로 관리합니다. 그래서 **이미 만들어진 repo 는 그 파일을 이 창고의 최신판으로 갱신한 뒤 Actions 에서 수동으로 실행해야** 허용 목록이 내려옵니다. 그 전에 당장 창을 없애려면 해당 repo 의 `.claude/settings.json` 에 아래 `permissions` 칸을 직접 넣고 커밋하면 됩니다. 이 예시는 이 저장소의 실제 `.claude/settings.json` 의 `permissions` 칸과 같습니다.
 
 ```json
 {
   "permissions": {
-    "allow": ["mcp__Supabase__execute_sql", "mcp__github"],
+    "allow": [
+      "mcp__Supabase__execute_sql",
+      "mcp__github",
+      "mcp__supabase-readonly",
+      "Bash(git add *)",
+      "PowerShell(git add *)",
+      "Bash(git commit *)",
+      "PowerShell(git commit *)",
+      "Bash(git checkout *)",
+      "PowerShell(git checkout *)",
+      "Bash(git switch *)",
+      "PowerShell(git switch *)",
+      "Bash(git branch *)",
+      "PowerShell(git branch *)",
+      "Bash(git branch)",
+      "PowerShell(git branch)",
+      "Bash(git pull *)",
+      "PowerShell(git pull *)",
+      "Bash(git pull)",
+      "PowerShell(git pull)",
+      "Bash(git fetch *)",
+      "PowerShell(git fetch *)",
+      "Bash(git fetch)",
+      "PowerShell(git fetch)",
+      "Bash(git status *)",
+      "PowerShell(git status *)",
+      "Bash(git status)",
+      "PowerShell(git status)",
+      "Bash(git diff *)",
+      "PowerShell(git diff *)",
+      "Bash(git diff)",
+      "PowerShell(git diff)",
+      "Bash(git log *)",
+      "PowerShell(git log *)",
+      "Bash(git revert *)",
+      "PowerShell(git revert *)",
+      "Bash(git push *)",
+      "PowerShell(git push *)",
+      "Bash(gh issue *)",
+      "PowerShell(gh issue *)",
+      "Bash(gh pr create *)",
+      "PowerShell(gh pr create *)",
+      "Bash(gh pr view *)",
+      "PowerShell(gh pr view *)",
+      "Bash(gh pr list *)",
+      "PowerShell(gh pr list *)",
+      "Bash(gh pr merge *)",
+      "PowerShell(gh pr merge *)",
+      "Bash(gh pr checks *)",
+      "PowerShell(gh pr checks *)",
+      "Bash(gh pr ready *)",
+      "PowerShell(gh pr ready *)",
+      "Bash(gh pr edit *)",
+      "PowerShell(gh pr edit *)",
+      "Bash(gh pr diff *)",
+      "PowerShell(gh pr diff *)",
+      "Bash(gh run *)",
+      "PowerShell(gh run *)",
+      "PowerShell(Get-Content *)",
+      "PowerShell(Start-Sleep *)",
+      "Edit(./**)"
+    ],
     "ask": [
-      "mcp__github__merge_pull_request",
-      "mcp__github__enable_pr_auto_merge",
-      "mcp__github__push_files",
       "mcp__github__create_or_update_file",
-      "mcp__github__delete_file"
+      "mcp__github__delete_file",
+      "mcp__github__enable_pr_auto_merge",
+      "mcp__github__merge_pull_request",
+      "mcp__github__push_files",
+      "Bash(git push * main)",
+      "PowerShell(git push * main)",
+      "Bash(git push * main *)",
+      "PowerShell(git push * main *)",
+      "Bash(git push * *:main)",
+      "PowerShell(git push * *:main)",
+      "Bash(git push * refs/heads/main*)",
+      "PowerShell(git push * refs/heads/main*)",
+      "Bash(git push --force*)",
+      "PowerShell(git push --force*)",
+      "Bash(git push -f*)",
+      "PowerShell(git push -f*)",
+      "Bash(git push * --force*)",
+      "PowerShell(git push * --force*)",
+      "Bash(git push * -f)",
+      "PowerShell(git push * -f)",
+      "Bash(git push * -f *)",
+      "PowerShell(git push * -f *)",
+      "Bash(git push * +*)",
+      "PowerShell(git push * +*)",
+      "Bash(git push * --delete*)",
+      "PowerShell(git push * --delete*)",
+      "Bash(git push origin :*)",
+      "PowerShell(git push origin :*)",
+      "Bash(git branch -D *)",
+      "PowerShell(git branch -D *)",
+      "Bash(git branch -d *)",
+      "PowerShell(git branch -d *)",
+      "Bash(git branch --delete*)",
+      "PowerShell(git branch --delete*)",
+      "Bash(gh pr merge * --admin*)",
+      "PowerShell(gh pr merge * --admin*)",
+      "Bash(gh issue delete*)",
+      "PowerShell(gh issue delete*)",
+      "Bash(gh run delete*)",
+      "PowerShell(gh run delete*)",
+      "Bash(gh repo *)",
+      "PowerShell(gh repo *)",
+      "Bash(gh api *)",
+      "PowerShell(gh api *)",
+      "Bash(gh secret *)",
+      "PowerShell(gh secret *)",
+      "Edit(/.claude/**)"
     ]
   }
 }
