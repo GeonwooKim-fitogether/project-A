@@ -51,7 +51,7 @@
 | `standards/` | 보고·디자인·기획·품질 기준서 네 개와 목록 문서(모든 봇과 작업 담당의 공통 잣대, 현재 초안) | [`standards/README.md`](standards/README.md) |
 | `scripts/` | 저장소 점검용 스크립트(예: README 스킬 표 드리프트 검사) | [스킬 목록](#-스킬-목록) |
 | `templates/` | 새 저장소가 복사해 쓰는 견본(워크플로 호출부, 보고 양식, 웹앱 환경 표준) | [PR 자동 검사](#-pr-자동-검사-github-actions) |
-| `.github/workflows/` | GitHub Actions 워크플로(PR 검사, 동기화 봇, 브랜치 정리) | [PR 자동 검사](#-pr-자동-검사-github-actions) |
+| `.github/workflows/` | GitHub Actions 워크플로(PR 검사, 동기화 봇, 브랜치 정리, 통합 현황판 게시) | [PR 자동 검사](#-pr-자동-검사-github-actions) |
 
 ---
 
