@@ -7,7 +7,7 @@
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
-const CARD_TEXT_FIELDS = ["title", "why", "where", "question", "recommend", "reply"];
+const CARD_TEXT_FIELDS = ["title", "why", "where", "question", "recommend", "reply", "impact"];
 const IMPACT_MARKS = ["🔴", "🟡", "🟢"];
 const KINDS = ["자동 완료", "사람 개입 후 완료", "사람 결정 후 완료", "사람 결정에서 멈춤"];
 

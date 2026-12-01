@@ -32,6 +32,10 @@ d.decisions[0].impact = "중간 정도";
 run("impact 표식 없음", d, true, "impact");
 
 d = cardSample();
+delete d.decisions[0].impact;
+run("impact 없음", d, true, "impact 없음");
+
+d = cardSample();
 d.decisions[0].options[1].rec = true;
 run("rec 두 개", d, true, "rec 가 2개");
 
