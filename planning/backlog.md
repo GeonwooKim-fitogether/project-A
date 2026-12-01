@@ -1,36 +1,36 @@
 # 백로그
 
-> 한 줄 요지: README 에 빠진 `/plan` 커맨드, 기획·개발 구역 에이전트 6개, 기획 폴더 문서 링크를 더하는 3건. 형식은 `planning/README.md` 3절을 따름.
+> 한 줄 요지: README 저장소 구조 표의 `standards/` 누락과 워크플로 행 설명 보충, 자율 루프 절의 실패·재시도 흐름 보충을 더하는 3건. 형식은 `planning/README.md` 3절을 따름.
 
-## B-006 docs: README 커맨드 표에 빠진 /plan 행을 더한다
+## B-009 docs: README 저장소 구조 표에 빠진 standards 폴더 행을 더한다
 - 등급: tier:low
-- 목표: `.claude/commands/` 의 커맨드 6개 전부가 README 커맨드 표에서 설명됨
-- 배경: `.claude/commands/` 에 `plan.md` 가 있으나 README "포함된 커맨드" 표(5개 행)에 `/plan` 행이 없음. 이 커맨드는 CC-기획을 불러 `planning/` 의 기획 1~8단계 문서를 쓰거나 갱신하며, 인자로 시드 목적 한 줄 또는 수정 의견을 받음
+- 목표: 저장소 최상위 폴더 `standards/` 가 README 저장소 구조 표에서 설명되고 기준서 5개 파일로 링크됨
+- 배경: README "저장소 구조" 표는 11개 폴더를 설명하지만 `standards/`(보고·디자인·기획·품질 기준서와 목록 `README.md`)는 없음. 이 폴더는 `planning/README.md` 8절과 `docs/existing-project-onboard.md` 에서 품질 기준서로 언급되지만 README 에서는 어디서도 링크되지 않음
 - 완료 조건:
-  - [ ] README "포함된 커맨드" 표에 `/plan` 행 1개 추가: `.claude/commands/plan.md` 링크와 한 줄 설명(기획 1~8단계 문서 작성·갱신, 인자는 시드 목적 또는 수정 의견)
-  - [ ] 기존 행의 형식(커맨드·무엇을 해주나요 열)을 따르고 설명은 `plan.md` 의 머리말과 첫 절을 읽고 적음
-  - [ ] `.claude/commands/` 의 커맨드 파일 6개 전부가 README 표에 있음을 확인함
-- 범위 밖: 표의 기존 행 수정, `.claude/commands/plan.md` 변경, 표 아래 동기화 봇 안내 문장(이슈 #6 범위)
+  - [ ] README "저장소 구조" 표에 `standards/` 행 1개 추가: 한 줄 설명(보고·디자인·기획·품질 기준서)과 `standards/README.md` 링크
+  - [ ] 설명은 `standards/README.md` 1절의 기준서 목록을 읽고 적음
+  - [ ] 기존 행의 형식(폴더·무엇이 들어 있나·자세히 열)을 따름
+- 범위 밖: `standards/` 문서 변경, 기존 11개 행 수정, 기준서 상태(초안) 변경
 - 근거: 계획 P-1 / 목표 G-3
 
-## B-007 docs: README 에이전트 표에 빠진 기획·개발 구역 에이전트 6개를 더한다
+## B-010 docs: README 저장소 구조 표의 workflows 행에 현황판 게시를 더한다
 - 등급: tier:low
-- 목표: `.claude/agents/` 의 에이전트 11개 전부가 README "포함된 규칙·에이전트" 표에서 설명됨
-- 배경: `.claude/agents/` 에 `planner.md`, `improver.md`, `requirements.md`, `hw-developer.md`, `hw-verifier.md`, `sw-verifier.md` 6개가 있으나 README 표에는 `doc-clarifier`·`kimpm`·`kimdesigner`·`kimdeveloper`·`kimqa` 5개만 있음
+- 목표: `.github/workflows/` 행의 설명이 실제 워크플로 8개의 종류를 빠뜨리지 않음
+- 배경: README "저장소 구조" 표의 `.github/workflows/` 행은 "PR 검사, 동기화 봇, 브랜치 정리"만 적지만, 같은 폴더의 `integration-board.yml` 은 열린 PR 상태를 모아 현황판을 게시하는 워크플로이며 README "PR 자동 검사" 표에는 이미 등재되어 있음
 - 완료 조건:
-  - [ ] README 에이전트 표에 위 6개 행 추가: 각 행은 `종류`=에이전트, 이름, 한 줄 설명(각 파일 머리말 `description` 의 역할과 하지 않는 일 기준)으로 적음
-  - [ ] 기존 행의 형식(종류·이름·무엇을 해주나요 열)을 따름
-  - [ ] `.claude/agents/` 의 에이전트 파일 11개 전부가 README 표에 있음을 확인함
-- 범위 밖: 에이전트 파일 변경, 기존 5개 행 수정, 설계 문서(`docs/hw-dev-verification-design.md`·`docs/sw-dev-verification-design.md`) 변경
+  - [ ] `.github/workflows/` 행 설명에 현황판 게시를 한 구절로 추가
+  - [ ] 추가한 구절이 "PR 자동 검사" 표의 `integration-board.yml` 행 설명과 어긋나지 않음
+  - [ ] `.github/workflows/` 의 워크플로 파일 8개가 이 행 또는 "PR 자동 검사" 표 중 한 곳에서 설명됨을 확인함
+- 범위 밖: 동기화 봇(`sync-skills.yml`) 설명 정정(이슈 #6 범위), 워크플로 파일 변경, "PR 자동 검사" 표의 기존 행 수정
 - 근거: 계획 P-2 / 목표 G-3
 
-## B-008 docs: README 기획 폴더 절에 서비스 등급 문서와 양식 폴더 링크를 더한다
+## B-011 docs: README 자율 루프 절에 검사 실패 시 재시도와 멈춤 흐름을 더한다
 - 등급: tier:low
-- 목표: `planning/` 아래 문서와 폴더 전부를 README 기획 폴더 절에서 찾을 수 있음
-- 배경: README "기획 폴더" 절은 `purpose.md`·`goals.md`·`roadmap.md`·`plan.md`·`backlog.md` 5개만 나열하지만, `planning/` 에는 `service-grade.md`(이 저장소의 서비스 등급 확정 기록)와 `templates/`(각 문서의 빈 양식)도 있음
+- 목표: 새 작업자가 "검사가 실패하면 루프가 어떻게 움직이는가"를 README 만 읽고 설명할 수 있음
+- 배경: README "자율 루프 작업 흐름" 절은 정상 경로 6단계와 되돌림 한 줄만 설명함. 실패 경로(첫 실패 시 원인을 고쳐 1회 재시도, 같은 검사가 다시 실패하면 멈추고 `needs-attention` 라벨과 세 문장 댓글로 보고)는 `standards/quality.md` ④절과 `.claude/rules/escalation-criteria.md` 1절에만 있음
 - 완료 조건:
-  - [ ] README 기획 폴더 절 목록에 `planning/service-grade.md` 링크와 한 줄 설명(서비스 등급 확정 기록) 추가
-  - [ ] 같은 목록에 `planning/templates/` 설명 한 줄 추가(각 문서의 빈 양식)
-  - [ ] 한 줄 설명은 `planning/README.md` 2절·8절을 읽고 적음
-- 범위 밖: `planning/service-grade.md` 의 등급 값 변경, `planning/README.md` 변경
+  - [ ] README 자율 루프 절 끝(되돌림 문단 다음)에 실패 시 흐름 한 문단 추가: 1회 재시도, 재실패 시 멈춤, `needs-attention` 라벨, 세 문장 댓글
+  - [ ] 문단 끝에 `standards/quality.md` 와 `.claude/rules/escalation-criteria.md` 링크 추가
+  - [ ] 문단 내용이 두 문서의 해당 절과 어긋나지 않음
+- 범위 밖: 기존 6단계 문장 수정, 두 문서 변경, 독립 검증 단계 설명(설계 중이라 확정 전)
 - 근거: 계획 P-3 / 목표 G-3
