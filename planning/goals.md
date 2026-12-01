@@ -8,7 +8,7 @@
 | G-5 | 두 형식의 견본과 검사 스크립트가 있음 | `node scripts/check-report-standard.mjs templates/report-formats/decision-card.example.json templates/report-formats/autonomy.example.json` 이 종료 코드 0, `node scripts/check-report-standard.test.mjs` 가 시험 8건 이상 모두 통과 (B-014·B-015, PR #43·#44 병합) | 2회차 | 완료 |
 | G-6 | PR 검사가 형식을 자동으로 지킴 | 견본 JSON 이나 검사 스크립트를 바꾸는 PR 에 `report-standard` 검사가 붙고 성공함 (B-016, 이슈 #40, 상 등급이라 건우님 결정 후) | 2회차, 건우님 결정 후 | 미착수 |
 
-- 1회차 참고: G-1(작업 방법 안내)·G-2(`docs/` 링크)는 완료. G-3(README 표·설명과 실제 파일 일치)은 대부분 완료이고, 남은 README 불일치 3건(`scripts/` 행 설명, PR 자동 검사 표의 `sync-skills.yml` 행 누락, 보고 기준서 링크 부재)은 7회차 백로그 B-017~B-019 로 처리함
+- 1회차 참고: G-1(작업 방법 안내)·G-2(`docs/` 링크)는 완료. G-3(README 표·설명과 실제 파일 일치)은 대부분 완료이고, 남은 README 불일치 3건(`scripts/` 행 설명, PR 자동 검사 표의 `sync-skills.yml` 행 누락, 보고 기준서 링크 부재)은 7회차 백로그 B-017~B-019 로 처리해 PR #49·#50·#51 로 병합 완료함. 8회차에서 README 변경 이력의 공백을 B-022 로 보충하고, G-4·G-5 주변 문서 정합을 B-020·B-021 로 보충함
 - 이슈 #37(B-013)은 `needs-attention` 상태로 건우님 판단 대기 중이며 G-4 에 영향이 있음. 같은 과제는 백로그에 다시 넣지 않음
 - 목표는 최대 3건
 - 상태 값: 완료 · 진행 중 · 미착수
