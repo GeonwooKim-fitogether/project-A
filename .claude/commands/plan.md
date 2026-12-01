@@ -12,6 +12,6 @@ argument-hint: "<시드 목적 한 줄 또는 수정 의견>"
   - 변경 파일이 `planning/` 안에만 있는지 확인함
   - `planning/backlog.md` 가 `planning/README.md` 3절 형식을 지키는지 확인함
 - ③ 이후 처리 (이 명령은 하지 않음)
-  - 기획 PR 생성과 이슈 등록은 PC 1 의 `Run-Planner.ps1` 이 담당함. `tier:low` 항목은 승인 없이 기획 PR 생성 즉시 등록·착수하고, `tier:mid`·`tier:critical` 항목은 건우님 승인 후 등록함
+   - 기획 PR 생성과 이슈 등록은 PC 1 의 `Run-Planner.ps1` 이 담당함. 모든 항목은 건우님 승인 후 등록·착수함
   - 대화형 세션에서 쓸 때는 브랜치·PR 규칙(`.claude/rules/branch-pr-naming.md`)대로 `docs/` 브랜치 하나와 Draft PR 하나로 올림
 - ④ 결과를 세 문장으로 보고함: 입력, 작성 내용(백로그 건수), 건우님 판단이 필요한 것
